@@ -1,0 +1,34 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: springboot-demo-app
+  namespace: springboot-demo
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: springboot-demo.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: springboot-demo-app
+                port:
+                  number: 8080
+          - path: /api/python(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: python-demo-app
+                port:
+                  number: 8000
+          - path: /api/node(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: node-demo-app
+                port:
+                  number: 3000
